@@ -27,4 +27,4 @@ jobs:
         with:
           context: ./ai-incident-backend
           push: true
-          tags: ghcr.io/${{ github.repository_owner }}/ai-incident-backend:latest
+          tags: ghcr.io/nada-slama21/ai-incident-backend:latest
