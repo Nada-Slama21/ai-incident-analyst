@@ -52,3 +52,14 @@ jobs:
           context: ./n8n-custom
           push: true
           tags: ghcr.io/nada-slama21/n8n-with-nuclei:latest
+
+  deploy:
+    needs: [build-and-push-backend, build-and-push-n8n]
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout du code
+        uses: actions/checkout@v4
+
+      - name: Déploiement vers Kubernetes (Minikube local)
+        run: kubectl apply -f k8s/
