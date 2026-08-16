@@ -10,7 +10,7 @@ RUN URL=$(curl -s https://api.github.com/repos/projectdiscovery/nuclei/releases/
 
 RUN git clone --depth 1 https://github.com/projectdiscovery/nuclei-templates.git /tmp/nuclei-templates
 
-FROM docker.n8n.io/n8nio/n8n:latest
+FROM docker.io/n8nio/n8n:latest
 
 USER root
 
