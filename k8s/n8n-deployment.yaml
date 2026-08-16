@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: n8n
+  labels:
+    io.kompose.service: n8n
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      io.kompose.service: n8n
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        io.kompose.service: n8n
+    spec:
+      containers:
+        - image: n8n-with-nuclei:latest
+          imagePullPolicy: Never
+          name: n8n
+          ports:
+            - containerPort: 5678
+              protocol: TCP
+          volumeMounts:
+            - name: n8n-data
+              mountPath: /home/node/.n8n
+      volumes:
+        - name: n8n-data
+          persistentVolumeClaim:
+            claimName: n8n-pvc
+      restartPolicy: Always

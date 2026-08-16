@@ -1,11 +1,11 @@
-﻿name: Build Backend Docker Image
+﻿name: Build Docker Images
 
 on:
   push:
     branches: [ main ]
 
 jobs:
-  build-and-push:
+  build-and-push-backend:
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -22,9 +22,33 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build et push de l'image
+      - name: Build et push de l'image backend
         uses: docker/build-push-action@v5
         with:
           context: ./ai-incident-backend
           push: true
-          tags: ghcr.io/nada-slama21/ai-incident-backend:latest
+          tags: ghcr.io/${{ github.repository_owner }}/ai-incident-backend:latest
+
+  build-and-push-n8n:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout du code
+        uses: actions/checkout@v4
+
+      - name: Connexion à GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build et push de l'image n8n-with-nuclei
+        uses: docker/build-push-action@v5
+        with:
+          context: ./n8n-custom
+          push: true
+          tags: ghcr.io/${{ github.repository_owner }}/n8n-with-nuclei:latest
