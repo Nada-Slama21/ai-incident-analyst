@@ -27,7 +27,7 @@ jobs:
         with:
           context: ./ai-incident-backend
           push: true
-          tags: ghcr.io/${{ github.repository_owner }}/ai-incident-backend:latest
+          tags: ghcr.io/nada-slama21/ai-incident-backend:latest
 
   build-and-push-n8n:
     runs-on: ubuntu-latest
@@ -51,4 +51,4 @@ jobs:
         with:
           context: ./n8n-custom
           push: true
-          tags: ghcr.io/${{ github.repository_owner }}/n8n-with-nuclei:latest
+          tags: ghcr.io/nada-slama21/n8n-with-nuclei:latest
